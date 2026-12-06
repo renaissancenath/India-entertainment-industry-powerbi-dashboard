@@ -1,0 +1,55 @@
+table fact_industry
+	lineageTag: 2c4dcc62-a62b-4b3d-971d-39cc3b81a08b
+
+	column metric
+		dataType: string
+		lineageTag: 7eef6f53-6fb2-4f4a-89a1-b8dff1300684
+		summarizeBy: none
+		sourceColumn: metric
+
+	column year
+		dataType: int64
+		lineageTag: 61628256-4bf6-4a0c-b7cd-3455ebd59b6e
+		summarizeBy: none
+		sourceColumn: year
+
+	column value
+		dataType: double
+		lineageTag: de2ab168-bd9b-4b22-b2fb-0348c82fc111
+		summarizeBy: sum
+		sourceColumn: value
+
+	column unit
+		dataType: string
+		lineageTag: 6b815c82-773d-4893-b607-f82d2a818577
+		summarizeBy: none
+		sourceColumn: unit
+
+	column is_projection
+		dataType: string
+		lineageTag: 4b30921e-7a11-498f-940c-b1c87822456d
+		summarizeBy: none
+		sourceColumn: is_projection
+
+	column source
+		dataType: string
+		lineageTag: cfb0560a-9962-41c2-b8bb-e0c6672eafc3
+		summarizeBy: none
+		sourceColumn: source
+
+	column url
+		dataType: string
+		isHidden
+		lineageTag: 73358dcd-6423-4810-9be3-ec8fedde0989
+		summarizeBy: none
+		sourceColumn: url
+
+	partition fact_industry = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("7ZVNb9swDIb/ihBgwwaUsePFSbprP4Ac1g5FLkVRDIrMOERtyZDkZu6vH2UnRdI1Tbdbu12sD4gE34cv6Jub3rePZ4J0VjtvG+HoAXtHopfEybBd0zjux2E3vbgScx12FyZ8z6cnJ1M4uxYWK2O94IhUfKosOsdXBUqHn8O7pfeV+xpFq9Wqj01fmTJC/YN0pHHlrOFjiIziLxEXQRIclIDgUHljQVnjHDogbSGBypD2kIK3VBRkNF9DKBRkdo/WkyOdg8V71DXHuNrmCPMGJuvAAVRoFfJuQUoRYNO7PRL7AaTtOp68HsDorwGMdgBgWKXOgItlYZJ0GcpeQ8ktruD4UYw3O3jGk6d8UsgsMZTAIqOcvCza5AVfAv7kPIRaMbENFugUdXROuwjRFiXWdLctMomT9+6Qlxi0LhkMBodcEly245TLCrUoZS4fSKNQhguU+S4Rw0/8EjePWjRzy70LMkpp79CHXWjmlsBo02RP+dKjZjjesWuogpYIa3CQbPukM1yX8LDiSat4NPxN8TW6Nyx5ZoLgraTPNvrwPHybjT6g+3g4fleyL2cz0Z2fmfjJnwz8RV0Um5vvp+f7JpoyPMq1jzLJ062BWtOCMANHHsO5G3pcPM84F2S5qCt65w8QZUbVYeNCjOP5R2GMKVlgC4nKSirPyQuj7gK5NYx9PxTkqkzZ9Kts0WG5wpx5sR0KqfOa2yXcUloUZiGY2JpS3FHqIH34z+cpn9ZF6ehf43P7Cw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"metric" = _t, #"year" = _t, #"value" = _t, #"unit" = _t, #"is_projection" = _t, #"source" = _t, #"url" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"metric", type text}, {"year", Int64.Type}, {"value", type number}, {"unit", type text}, {"is_projection", type text}, {"source", type text}, {"url", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,50 @@
+table trend_state_leader
+	lineageTag: e0bfe968-6a40-41e2-9522-f13ea63eb0f0
+
+	column state
+		dataType: string
+		lineageTag: 40aae5b4-f4bf-4883-a59d-3233c976c9fa
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column location
+		dataType: string
+		lineageTag: b3c06993-3722-426c-b67b-a774e82cf761
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: location
+
+	column leading_platform
+		dataType: string
+		lineageTag: 1c03cb52-1471-4d28-ae45-88e6cc856a0d
+		summarizeBy: none
+		sourceColumn: leading_platform
+
+	column leader_share_pct
+		dataType: double
+		lineageTag: 5647d564-f039-43aa-9715-c872dc687c94
+		summarizeBy: none
+		sourceColumn: leader_share_pct
+
+	column second_platform
+		dataType: string
+		lineageTag: eeaaf98d-62d3-4d79-9c27-001fccfcbd02
+		summarizeBy: none
+		sourceColumn: second_platform
+
+	column second_share_pct
+		dataType: double
+		lineageTag: ca6a2c48-869c-44ad-bd72-9dfac88bff29
+		summarizeBy: none
+		sourceColumn: second_share_pct
+
+	partition trend_state_leader = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lVVLb9swDP4rRs45JLGdx3FtgaYN0hVbhh2KHtjYi5TYTiHJw7JfP0mUbEc1B/eSkDT5mfz48MvL6EuVQQlVBFUWPfH9+Q1E9CALrcrROPrf43H0UGUcjNdTrn4V/I8Rk5X5XZ+VVCCMGM9Hr+PIvogJiJ4FZLlkDrtj6cB1otM4wI+nDk7UFewZFFeIobE/x/k8eMvM5ygllBbICP0ZJWlYcYLBN5yhhxX6g+dhOf7Nt0xTyg8gbB2tRpC8DJOaeBgGSnHZArU6QfA0JHiJUHeQ6ebYvoMOj9bwOy+48eh/QrC1CuFXHt6P1R2vEbVjGEp97MDygmFqRiA4C5vuM7k/W1f91x+IDPVM9H19BAHKBqNIUDwhKF6DuECF7igSqSchEW4J1rz8sAOhjaBySVD5CGVZ2zZsQLKSW+8PRgJ0QYHqhTiZmbZgXiHYCpscu/3agKhAwckGNArBWBz2zFG+yQUUiGClT3ZsCxm7XB2xawsBNw/hZh5Oc6EZVQIQq1EJgsPz4fd+CxV/rwWCWJGY5fA6z9wSbPODnhm4YB5eGQgS+yz437PAA+rEfoBFOM/TBQKYe1K4MfEyccLTsJAUIb5mXDLrjdLQq+d2+rnO6j3LhbgYa6sN/TqlHqY6whtCGIkgckJM6Tc4glR6R4yxUYgcZkQp3/npxG0zUCKInBDN3EHJC33hM3udW20ooY6JXa6beHBXrlGGluL2ZCfMSCMEikP31g3WD6U9umt7ZfjkjNhYaO5ZRx345UlcWT9zqaKbXDNSGHNHHVqePo2v/wA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"state" = _t, #"location" = _t, #"leading_platform" = _t, #"leader_share_pct" = _t, #"second_platform" = _t, #"second_share_pct" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"state", type text}, {"location", type text}, {"leading_platform", type text}, {"leader_share_pct", type number}, {"second_platform", type text}, {"second_share_pct", type number}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "India Entertainment Dashboard.pbix"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7e2d24ae-9ebf-4431-a117-8b6d5e99c7b8"
+  }
+}

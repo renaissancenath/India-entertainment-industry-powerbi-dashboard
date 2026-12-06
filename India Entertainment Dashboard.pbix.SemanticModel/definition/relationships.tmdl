@@ -1,0 +1,25 @@
+relationship r1
+	fromColumn: fact_financials.company
+	toColumn: dim_company.company
+
+relationship r2
+	fromColumn: fact_financials.fiscal_year
+	toColumn: dim_year.fiscal_year
+
+relationship r3
+	fromColumn: fact_platform_kpi.company
+	toColumn: dim_company.company
+
+relationship r6
+	fromColumn: trend_time.company
+	toColumn: dim_company.company
+
+relationship r7
+	fromColumn: trend_state.company
+	toColumn: dim_company.company
+
+relationship 530dacd6-2f3c-4999-8cee-d993b3f07244
+	joinOnDateBehavior: datePartOnly
+	fromColumn: trend_time.month
+	toColumn: LocalDateTable_558ceadc-85fb-43ba-b669-47797be14e0d.Date
+

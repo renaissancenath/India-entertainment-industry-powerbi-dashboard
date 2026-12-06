@@ -1,0 +1,105 @@
+table fact_financials
+	lineageTag: 111070c4-5e29-4209-9eb8-86bc7067b671
+
+	column company
+		dataType: string
+		lineageTag: ca23c346-d3de-48e3-8dc2-c4bebf225c11
+		summarizeBy: none
+		sourceColumn: company
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 127aed9e-da30-469e-ba6e-5a6a653351eb
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column year_index
+		dataType: int64
+		isHidden
+		lineageTag: 4f7bd42b-d5f0-4627-82ba-3f054bc07ec4
+		summarizeBy: none
+		sourceColumn: year_index
+
+	column revenue_cr
+		dataType: double
+		formatString: #,##0
+		lineageTag: f9482b53-78df-4732-a75c-af240e87fcf3
+		summarizeBy: sum
+		sourceColumn: revenue_cr
+
+	column net_profit_cr
+		dataType: double
+		formatString: #,##0
+		lineageTag: 13419177-17fc-4c01-ae6e-9ba3e87b84b5
+		summarizeBy: sum
+		sourceColumn: net_profit_cr
+
+	column revenue_status
+		dataType: string
+		lineageTag: 63b58f66-8520-4274-8fc8-568c64a5bba8
+		summarizeBy: none
+		sourceColumn: revenue_status
+
+	column profit_status
+		dataType: string
+		lineageTag: 95573791-7d06-43ad-b453-11a9fbaa8c8c
+		summarizeBy: none
+		sourceColumn: profit_status
+
+	column prev_revenue_cr
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: e2287ad0-c681-4206-aea1-51aa5fa0d007
+		summarizeBy: none
+		sourceColumn: prev_revenue_cr
+
+	column prev_net_profit_cr
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: d386d613-6936-4484-8de7-f55d92266301
+		summarizeBy: none
+		sourceColumn: prev_net_profit_cr
+
+	column yoy_ok
+		dataType: string
+		isHidden
+		lineageTag: 6c8cb67f-c09b-44ef-998e-c940ece5ede8
+		summarizeBy: none
+		sourceColumn: yoy_ok
+
+	column partial_year
+		dataType: string
+		lineageTag: d22a26ea-f8e9-455b-94ce-32191fd861ef
+		summarizeBy: none
+		sourceColumn: partial_year
+
+	column note
+		dataType: string
+		lineageTag: cda2a411-8051-4931-8154-dcf076c05168
+		summarizeBy: none
+		sourceColumn: note
+
+	column source
+		dataType: string
+		lineageTag: 0f1b2e62-71aa-4753-9579-854009d5aac7
+		summarizeBy: none
+		sourceColumn: source
+
+	column url
+		dataType: string
+		isHidden
+		lineageTag: c14334e5-ec80-4e84-9cd7-a2aec8c1e2ea
+		summarizeBy: none
+		sourceColumn: url
+
+	partition fact_financials = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"company" = _t, #"fiscal_year" = _t, #"year_index" = _t, #"revenue_cr" = _t, #"net_profit_cr" = _t, #"revenue_status" = _t, #"profit_status" = _t, #"prev_revenue_cr" = _t, #"prev_net_profit_cr" = _t, #"yoy_ok" = _t, #"partial_year" = _t, #"note" = _t, #"source" = _t, #"url" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"fiscal_year", type text}, {"year_index", Int64.Type}, {"revenue_cr", type number}, {"net_profit_cr", type number}, {"revenue_status", type text}, {"profit_status", type text}, {"prev_revenue_cr", type number}, {"prev_net_profit_cr", type number}, {"yoy_ok", type text}, {"partial_year", type text}, {"note", type text}, {"source", type text}, {"url", type text}}, "en-US")
+				in
+				    Typed
+

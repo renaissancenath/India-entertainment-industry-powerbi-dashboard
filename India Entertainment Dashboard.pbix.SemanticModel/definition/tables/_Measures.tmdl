@@ -1,0 +1,356 @@
+table _Measures
+	lineageTag: 5c3b5ace-4888-4628-af3b-4e1b07a21a39
+
+	measure 'Revenue (Rs cr)' =
+			
+			IF ( ISFILTERED ( dim_year[fiscal_year] ), SUM ( fact_financials[revenue_cr] ), CALCULATE ( SUM ( fact_financials[revenue_cr] ), dim_year[fiscal_year] = "FY26" ) )
+		formatString: #,##0
+		lineageTag: b50b4a63-a862-4fa7-b1da-6525383936fe
+
+	measure 'Net Profit (Rs cr)' =
+			
+			IF ( ISFILTERED ( dim_year[fiscal_year] ), SUM ( fact_financials[net_profit_cr] ), CALCULATE ( SUM ( fact_financials[net_profit_cr] ), dim_year[fiscal_year] = "FY26" ) )
+		formatString: #,##0
+		lineageTag: 7f824fc3-2894-4229-ae1a-fa508700ff14
+
+	measure 'Net Margin %' =
+			
+			DIVIDE ( [Net Profit (Rs cr)], [Revenue (Rs cr)] )
+		formatString: 0.0%
+		lineageTag: 425e8b10-8803-4108-b1c5-5581201776ea
+
+	measure 'Selected Year' =
+			
+			SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+		lineageTag: ff6ed4f4-a2e5-45b3-9185-2c4fec5666d4
+
+	measure 'Revenue Comparable' =
+			
+			CALCULATE ( [Revenue (Rs cr)], fact_financials[yoy_ok] = "Yes" )
+		formatString: #,##0
+		lineageTag: 9ba2aa40-88a3-4339-bf31-98fc2bf1d394
+
+	measure 'Revenue PY Comparable' =
+			
+			VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+			RETURN CALCULATE ( SUM ( fact_financials[prev_revenue_cr] ), fact_financials[yoy_ok] = "Yes", dim_year[fiscal_year] = yr )
+		formatString: #,##0
+		lineageTag: 4f9e0bfb-5009-465a-9d71-8b2f7a8986f0
+
+	measure 'Revenue YoY %' =
+			
+			IF (
+			    NOT ISBLANK ( [Revenue PY Comparable] ),
+			    DIVIDE ( [Revenue Comparable] - [Revenue PY Comparable], [Revenue PY Comparable] )
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d90e1d66-1d0f-46bb-91fb-3d37bb42d27c
+
+	measure 'Net Profit PY Comparable' =
+			
+			VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+			RETURN CALCULATE ( SUM ( fact_financials[prev_net_profit_cr] ), fact_financials[yoy_ok] = "Yes", dim_year[fiscal_year] = yr )
+		formatString: #,##0
+		lineageTag: 38a5de2a-ba08-49bf-aaf5-e2a94a75f033
+
+	measure 'Net Profit Change (Rs cr)' =
+			
+			IF (
+			    NOT ISBLANK ( [Net Profit PY Comparable] ),
+			    CALCULATE ( [Net Profit (Rs cr)], fact_financials[yoy_ok] = "Yes" ) - [Net Profit PY Comparable]
+			)
+		formatString: #,##0
+		lineageTag: 3fa681e0-c0b9-46a6-9409-3ced9e7df298
+
+	measure 'Revenue YoY Label' =
+			
+			IF (
+			    ISBLANK ( [Revenue YoY %] ),
+			    "no previous year to compare",
+			    FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" ) & " vs last year (like-for-like)"
+			)
+		lineageTag: 9d40c9e7-23f7-429d-942b-a581b45242cc
+
+	measure 'Net Profit Change Label' =
+			
+			IF (
+			    ISBLANK ( [Net Profit Change (Rs cr)] ),
+			    "no previous year to compare",
+			    FORMAT ( [Net Profit Change (Rs cr)], "+Rs #,##0 cr;-Rs #,##0 cr" ) & " vs last year"
+			)
+		lineageTag: a37fa347-211f-4231-a635-5092b7155456
+
+	measure 'Share of Revenue %' =
+			
+			DIVIDE ( [Revenue (Rs cr)], CALCULATE ( [Revenue (Rs cr)], ALLSELECTED ( dim_company ) ) )
+		formatString: 0.0%
+		lineageTag: f07a10e6-1ace-4b73-8fea-6cf944e111ae
+
+	measure 'Companies Reporting' =
+			
+			COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Net Profit (Rs cr)] ) ) )
+		formatString: 0
+		lineageTag: bcc7d1bc-2ba1-42e9-b12b-5798b4877d63
+
+	measure 'Profitable Companies' =
+			
+			COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), [Net Profit (Rs cr)] > 0 ) )
+		formatString: 0
+		lineageTag: ab79a6b0-2d0d-43d6-8934-2c9b8f8429ff
+
+	measure 'Loss-making Companies' =
+			
+			COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), [Net Profit (Rs cr)] < 0 ) )
+		formatString: 0
+		lineageTag: 87354b0a-6a9d-4a86-8633-02314ec512e4
+
+	measure 'Top Revenue Company' =
+			
+			VAR topTbl = TOPN ( 1, FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Revenue (Rs cr)] ) ), [Revenue (Rs cr)], DESC )
+			RETURN MAXX ( topTbl, dim_company[company] )
+		lineageTag: 1be1db80-a0ef-488a-bc16-2bf5f9e68df5
+
+	measure 'Biggest Loss Company' =
+			
+			VAR lowTbl = TOPN ( 1, FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Net Profit (Rs cr)] ) ), [Net Profit (Rs cr)], ASC )
+			RETURN MAXX ( lowTbl, dim_company[company] )
+		lineageTag: d41d1e9d-1259-4a4e-9ed2-03085abc2cee
+
+	measure 'P&L Bar Colour' =
+			
+			IF ( [Net Profit (Rs cr)] < 0, "#5F5F5F", "#F5F5F5" )
+		lineageTag: 6e3c7d8a-501f-4f61-adf1-3068fe0fccf0
+
+	measure 'Revenue Status' =
+			
+			VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+			VAR st = CALCULATE ( SELECTEDVALUE ( fact_financials[revenue_status] ), dim_year[fiscal_year] = yr )
+			RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( st <> "Reported", st ) )
+		lineageTag: 16cac874-7905-4c27-81e1-f65887cebbfa
+
+	measure 'Profit Status' =
+			
+			VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+			VAR st = CALCULATE ( SELECTEDVALUE ( fact_financials[profit_status] ), dim_year[fiscal_year] = yr )
+			RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( st <> "Reported", st ) )
+		lineageTag: 02284269-d2b1-48bd-b1be-a50b6839e3eb
+
+	measure 'Revenue Display' = ```
+			
+			VAR v = [Revenue (Rs cr)]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        COALESCE ( [Revenue Status], "Not available" ),
+			        "Rs " & FORMAT ( v, "#,##0" ) & " cr"
+			    )
+			
+			```
+		lineageTag: 9d8d0998-85f2-4da0-b2de-d04b64aae0ef
+
+	measure 'Net Profit Display' = ```
+			
+			VAR v = [Net Profit (Rs cr)]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        COALESCE ( [Profit Status], "Not available" ),
+			        IF (
+			            v < 0,
+			            "-Rs " & FORMAT ( ABS ( v ), "#,##0" ) & " cr",
+			            "Rs " & FORMAT ( v, "#,##0" ) & " cr"
+			        )
+			    )
+			
+			```
+		lineageTag: de60d76a-d292-43ad-847c-82d2a638a045
+
+	measure 'Net Margin Display' =
+			
+			VAR v = [Net Margin %]
+			RETURN IF ( ISBLANK ( v ), "Not available", FORMAT ( v, "0.0%" ) )
+		lineageTag: b9971e7e-6f7f-4112-9046-65346ba1151e
+
+	measure 'Data Note' =
+			
+			VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+			VAR n = CALCULATE ( SELECTEDVALUE ( fact_financials[note] ), dim_year[fiscal_year] = yr )
+			RETURN IF ( HASONEVALUE ( dim_company[company] ) && n <> "", n )
+		lineageTag: 26d9666c-fb61-477e-8328-ff606a4e7c37
+
+	measure 'Scope Label' =
+			
+			VAR selCo = IF ( HASONEVALUE ( dim_company[company] ), VALUES ( dim_company[company] ) )
+			VAR selSeg = IF ( HASONEVALUE ( dim_company[segment] ), VALUES ( dim_company[segment] ), "All companies" )
+			RETURN COALESCE ( selCo, selSeg ) & " | " & [Selected Year]
+		lineageTag: 9b8321d5-b30f-448b-9eb8-2f066b782bf3
+
+	measure Takeaway = ```
+			
+			VAR topCo = [Top Revenue Company]
+			VAR lowCo = [Biggest Loss Company]
+			VAR topRev =
+			    CALCULATE (
+			        [Revenue (Rs cr)],
+			        dim_company[company] = topCo
+			    )
+			VAR lowPat =
+			    CALCULATE (
+			        [Net Profit (Rs cr)],
+			        dim_company[company] = lowCo
+			    )
+			RETURN
+			    "In " & [Selected Year] & ", " & topCo
+			        & " had the highest revenue (Rs "
+			        & FORMAT ( topRev, "#,##0" ) & " cr), "
+			        & [Profitable Companies] & " of "
+			        & [Companies Reporting] & " companies made a profit"
+			        & IF (
+			            lowPat < 0,
+			            ", and " & lowCo & " posted the biggest loss (-Rs "
+			                & FORMAT ( ABS ( lowPat ), "#,##0" ) & " cr).",
+			            ", and none made a loss."
+			        )
+			
+			```
+		lineageTag: bc8a38bb-b680-43f0-ab62-ac5a553e09f6
+
+	measure 'Basis Note' =
+			
+			IF (
+			    HASONEVALUE ( dim_company[company] ),
+			    "Basis: " & VALUES ( dim_company[basis] ),
+			    "Total of the companies shown. Year-on-year changes compare only companies with both years (JioStar FY25 is a part year)."
+			)
+		lineageTag: e72ccb14-46d8-47a5-befd-e1e85ce03ff2
+
+	measure 'Revenue Growth since FY19 %' =
+			
+			VAR firstYr = CALCULATE ( [Revenue (Rs cr)], REMOVEFILTERS ( dim_year ), dim_year[fiscal_year] = "FY19" )
+			VAR lastYr  = CALCULATE ( [Revenue (Rs cr)], REMOVEFILTERS ( dim_year ), dim_year[fiscal_year] = "FY26" )
+			RETURN IF ( HASONEVALUE ( dim_company[company] ), DIVIDE ( lastYr - firstYr, firstYr ) )
+		formatString: 0%
+		lineageTag: 5e52cd7c-439d-4742-ab41-cb9e5c2c42dd
+
+	measure 'OTT Audience (mn)' =
+			
+			SUM ( fact_ott_audience[ott_audience_mn] )
+		formatString: #,##0.0
+		lineageTag: ea4b8efe-2c89-4b7f-91e5-d1cf1367a451
+
+	measure 'OTT Audience 2026 (mn)' =
+			
+			CALCULATE ( SUM ( fact_ott_audience[ott_audience_mn] ), fact_ott_audience[year] = 2026 )
+		formatString: #,##0.0" M"
+		lineageTag: c37e24e5-e2dc-4f52-b513-38d59c92ff04
+
+	measure 'Paid Subscriptions 2025 (mn)' =
+			
+			CALCULATE ( SUM ( fact_ott_audience[paid_subscriptions_mn] ), fact_ott_audience[year] = 2025 )
+		formatString: #,##0.0" M"
+		lineageTag: 3cb109bf-42dd-4288-a74e-f8395549be4e
+
+	measure 'Paid Subs per 100 Viewers' =
+			
+			DIVIDE (
+			    [Paid Subscriptions 2025 (mn)],
+			    CALCULATE ( SUM ( fact_ott_audience[ott_audience_mn] ), fact_ott_audience[year] = 2025 )
+			) * 100
+		formatString: 0.0
+		lineageTag: 09322a92-e2a6-4b8c-b4d8-2840bdb63df0
+
+	measure 'M&E Industry 2025 (Rs trn)' =
+			
+			CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "M&E industry size", fact_industry[year] = 2025 ) / 1000
+		formatString: Rs "0.00" trn
+		lineageTag: a3b9be87-4a39-421c-a89d-a5aa6c14abbb
+
+	measure 'OTT Market 2025 (Rs bn)' =
+			
+			CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "OTT market size", fact_industry[year] = 2025 )
+		formatString: Rs "#,##0" bn
+		lineageTag: 93afebc2-8234-428d-b55d-146abae88abb
+
+	measure 'Regional Share of OTT 2025' =
+			
+			CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "Regional language share of OTT", fact_industry[year] = 2025 ) / 100
+		formatString: 0%
+		lineageTag: 048558d5-ad4b-4dd2-a54b-917274dcab5a
+
+	measure 'Regional Share of OTT 2020' =
+			
+			CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "Regional language share of OTT", fact_industry[year] = 2020 ) / 100
+		formatString: 0%
+		lineageTag: fa1eabd5-31ae-4e32-9ce5-95d896cd3cf7
+
+	measure 'Survey Share %' =
+			
+			SUM ( fact_friction[pct] )
+		formatString: 0%
+		lineageTag: f0499bd8-c8fe-4b01-85ba-97d95fe84c46
+
+	measure 'Platform KPI Value' =
+			
+			SUM ( fact_platform_kpi[value] )
+		formatString: #,##0.0
+		lineageTag: e1b96a1f-c7a6-4f51-ba97-8c5fcff98d70
+
+	measure 'Search Interest' =
+			
+			AVERAGE ( trend_time[interest] )
+		formatString: 0
+		lineageTag: 7af378e8-6037-4e14-b1b9-602a5cbcca9b
+
+	measure 'Map Value' =
+			
+			VAR picked = HASONEVALUE ( dim_company[company] )
+			VAR own = AVERAGE ( trend_state[interest] )
+			VAR share = AVERAGE ( trend_state[share_pct] )
+			RETURN IF ( picked, COALESCE ( own, share ), CALCULATE ( MAX ( trend_state[share_pct] ), trend_state[comparison] = "Comparison 1" ) )
+		formatString: 0
+		lineageTag: 48f5eb0d-c308-4e3a-8f4f-40c79f6d475e
+
+	measure 'Map Title' =
+			
+			VAR t = IF ( HASONEVALUE ( dim_company[company] ), CALCULATE ( SELECTEDVALUE ( trend_state[term] ) ) )
+			RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( ISBLANK ( t ), "Where India searches: no Google Trends data for " & SELECTEDVALUE ( dim_company[company] ), "Where India searches for " & t & " (Google Trends, 2019-2026)" ), "Leading streaming platform by state (Google Trends, 2019-2026)" )
+		lineageTag: 9054b413-2542-4b1e-9872-35f07e09d7c7
+
+	measure 'Leading Platform' =
+			
+			VAR st = SELECTEDVALUE ( trend_state[state] )
+			RETURN LOOKUPVALUE ( trend_state_leader[leading_platform], trend_state_leader[state], st )
+		lineageTag: 4ce70fd5-5f03-47f7-af4a-4194d4937c57
+
+	measure 'Leader Share %' =
+			
+			DIVIDE ( AVERAGE ( trend_state_leader[leader_share_pct] ), 100 )
+		formatString: 0%
+		lineageTag: e2761a45-101b-47dc-9167-ccbb928190df
+
+	measure 'Platform Share in State %' =
+			
+			DIVIDE ( AVERAGE ( trend_state[share_pct] ), 100 )
+		formatString: 0%
+		lineageTag: fedf9fc2-f571-4e0a-b44f-cc2a0c9f0409
+
+	measure 'Company Status' =
+			
+			IF ( ISBLANK ( [Revenue (Rs cr)] ), COALESCE ( [Revenue Status], "Not available" ), "" )
+		lineageTag: 55822f67-5c99-4995-a138-ed287c1674fb
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: ad88f0bd-9bbe-4b4f-8bf3-6331ec55e18a
+		summarizeBy: none
+		sourceColumn: Column1
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column1 = text], {})
+				in
+				    Source
+

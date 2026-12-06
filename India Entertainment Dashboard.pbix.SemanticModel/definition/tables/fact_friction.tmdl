@@ -1,0 +1,49 @@
+table fact_friction
+	lineageTag: 00d896e3-4226-4c7d-9a69-f704dfe77d3b
+
+	column reason
+		dataType: string
+		lineageTag: 441bb27a-efcb-4883-b4d4-39ce37fb5974
+		summarizeBy: none
+		sourceColumn: reason
+
+	column pct
+		dataType: double
+		lineageTag: 75d78caf-1b93-4858-852a-45d47d3d7f43
+		summarizeBy: sum
+		sourceColumn: pct
+
+	column year
+		dataType: int64
+		lineageTag: d853225a-4f71-4ff8-affc-f744056f91cc
+		summarizeBy: none
+		sourceColumn: year
+
+	column survey
+		dataType: string
+		lineageTag: 6e57a218-9705-43af-99ed-15757fe9c79e
+		summarizeBy: none
+		sourceColumn: survey
+
+	column sample
+		dataType: string
+		lineageTag: 4179db2e-7658-427d-b1e2-ebd3e1e73ecf
+		summarizeBy: none
+		sourceColumn: sample
+
+	column url
+		dataType: string
+		isHidden
+		lineageTag: 5e03c2f6-6db2-4e4b-8c56-074ce18bf965
+		summarizeBy: none
+		sourceColumn: url
+
+	partition fact_friction = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("pZNdb9MwFIb/ylEv0CbqOl2bbOF2EggJrkBCaOrFmXPamCW28XFa7d9znITR8SUkrlxbdvM8r1/f3S1eW9eATdBibCB5MOgMdXBxVVxVwEM80uPlYgmLYlXlIS/n8Z032N3aaDriPF9Xy7IsIBIH7xpyaVxtUwr8SmtHJ37A6DDhA66M7/X9wNYRs64K5VNSA1NkFSn4mNTE0GGy3inLPBCrCUUXN0WdGfRit4S/0pfP6cuZvvwdfV0ui6J4OeMz8RI25QYayyla89zldDqtunzeTOdHHdQhZpuAB9LZh4d7NtGGUSFFDBPvJ3QJTEsYKELo0DGcbGoBG55D/p7yNo/vvXzJwwv47Ic3/piX3rrGogMjmEMvmZ2j9eP2EegLapt3KjEg7K07qBbvraiMHLdTwtQAwjkq+KOAPdFs1/9BY7APaA9u5FhZpzEmK4lNYE49HVLc+pM6CGeiqDAESjaR2vuoJCb2DjvL1CjBUpLmD6OeRkPS2/q6WG8mtY/eQ4/u8ZkXw8Ve6nQYaK7D9mo22+RxEoKLo0X4kGQjJ7w88/tDrXneOiY+T6xhvd6u6/q6mm9AaMWBVfLysxkMnRlIBkn+dc5iRJ0vSBp9kOuhIznAvQQzd7uTY5PCdCn/XOmfO4x7/DqVN79OPWapf6mtamSmgryCjFueP9bBtXJXjyoXWDUYH1TAJKCiWm/rm+q6Wux23wA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"reason" = _t, #"pct" = _t, #"year" = _t, #"survey" = _t, #"sample" = _t, #"url" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"reason", type text}, {"pct", type number}, {"year", Int64.Type}, {"survey", type text}, {"sample", type text}, {"url", type text}}, "en-US")
+				in
+				    Typed
+

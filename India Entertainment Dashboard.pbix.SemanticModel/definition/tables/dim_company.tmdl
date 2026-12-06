@@ -1,0 +1,57 @@
+table dim_company
+	lineageTag: 737c8b2e-06c0-4ec2-8177-5b54a2c6197a
+
+	column company
+		dataType: string
+		lineageTag: 7e0245a4-4acb-4a51-a0e7-c27eb67db434
+		summarizeBy: none
+		sourceColumn: company
+		sortByColumn: sort_order
+
+	column platform
+		dataType: string
+		lineageTag: 042d60e6-c341-4b68-a92c-3684588ffa94
+		summarizeBy: none
+		sourceColumn: platform
+
+	column segment
+		dataType: string
+		lineageTag: 49b51f69-195d-42f2-a2bd-74e162cfb83d
+		summarizeBy: none
+		sourceColumn: segment
+
+	column catalog_platform
+		dataType: string
+		lineageTag: 6cdfcd0f-d1cc-466b-a8c0-830bbeef4c41
+		summarizeBy: none
+		sourceColumn: catalog_platform
+
+	column basis
+		dataType: string
+		lineageTag: 8e97771e-a523-4b1a-b1de-6290227e7af4
+		summarizeBy: none
+		sourceColumn: basis
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 3d52c78c-d34a-42e9-aa0c-3539e5a678a6
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column label
+		dataType: string
+		lineageTag: 3bc3f9ed-c377-4a1c-94fd-a6952788fbf6
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: sort_order
+
+	partition dim_company = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tVRfT9swEP8qpz5MQSuIlhaGeGKMbZ3aUrVRxUA8eMm13ObYle0Uyqff2UlI6No39hLZF/t+f+7O9/etH6RnTphWG/zyu3a23MVz+AA3cezXX8gq3Hz0yymuUeUIC6Mz0Cs0wpFWFqIpShIq4T8kSS3twRF8/dntQ6LXaCxoJTfQ6cFYr6F73O3BIZx0YCSM3/Uv/NlTIAvu0Wcw1sEilxI2WLDplAQ9V4hqpgethzbct+4Q4Vo5NE6QylA5f/zu+rq/pURxTo5cMWMtKRUOUzB7FAmVgkIHK6MX5CCaJQZRoTkideDTdgPGNjBEHrakNdNqAxNKXG7QwhjdkzZ/LAxUSsLf9v+Hg/kekrlk59ii5y0E1q1SIbXCvdyjqb56LYRPf1LB7aPD+goyFfVcAXMqD4XbHBnfxv/R0X4FUwPzoQK2pMXhhaTn2sIy4JdlszYi1em3/s3QrCnBSvhwOIFodHX5tnFPX1Uo7bgNHe9X2nh5kdNOSCCV6AxhaqHX7p2dQWKCiM5xE7ngGahfZuJFK5gY4ltzSlHXKhrBhpJ/b/howXpBiqeNhLSBYEo2kdoyO4srwYaj3FxAIpioXobhC9w6u9M2aU7mUxiMb24btSWFmdhT6zdF9M51zg/Zvi4Ig+BzDV0Kv3Cheetn26eGDM0Sw1z3gvoKsug8vrkUmWiMSRnx61FuKXnnvjtrgjS9iGlloUIMux0UZvU47jDDv2khDafNrTPEfdewg3sugxRrQz5VSCVu0fXihWsKMSaPSnNBOUmN/01k3LbvbMlpaOIdsIHPZyHFb+IfEr2A4MrlsGhahnfFK5WnpN+Z1rn/bKND5LH5gXj4Cw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"company" = _t, #"platform" = _t, #"segment" = _t, #"catalog_platform" = _t, #"basis" = _t, #"sort_order" = _t, #"label" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"platform", type text}, {"segment", type text}, {"catalog_platform", type text}, {"basis", type text}, {"sort_order", Int64.Type}, {"label", type text}}, "en-US")
+				in
+				    Typed
+

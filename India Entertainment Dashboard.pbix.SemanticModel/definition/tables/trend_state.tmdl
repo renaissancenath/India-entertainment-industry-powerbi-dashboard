@@ -1,0 +1,56 @@
+table trend_state
+	lineageTag: 7f6142bc-cd2f-4c5e-9630-50a18c56762c
+
+	column comparison
+		dataType: string
+		lineageTag: 8bfbab70-8da5-468f-9d21-3f3317ac48f1
+		summarizeBy: none
+		sourceColumn: comparison
+
+	column term
+		dataType: string
+		lineageTag: 57e04ac3-3392-44e5-ba10-60886061d961
+		summarizeBy: none
+		sourceColumn: term
+
+	column company
+		dataType: string
+		lineageTag: e89c030d-3db0-4186-a895-6df2487cab98
+		summarizeBy: none
+		sourceColumn: company
+
+	column state
+		dataType: string
+		lineageTag: 8fbbf9ea-5af8-46aa-8a8e-e241e9390975
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column share_pct
+		dataType: double
+		lineageTag: 82011e2c-7f8a-42ed-a9ee-41dc500fa299
+		summarizeBy: sum
+		sourceColumn: share_pct
+
+	column interest
+		dataType: double
+		lineageTag: 5ef810a9-bcaf-420d-9a60-887f823d54d6
+		summarizeBy: sum
+		sourceColumn: interest
+
+	column location
+		dataType: string
+		lineageTag: 69dfd920-a81a-4cc5-bb18-d7c31a8afa52
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: location
+
+	partition trend_state = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"comparison" = _t, #"term" = _t, #"company" = _t, #"state" = _t, #"share_pct" = _t, #"interest" = _t, #"location" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"comparison", type text}, {"term", type text}, {"company", type text}, {"state", type text}, {"share_pct", type number}, {"interest", type number}, {"location", type text}}, "en-US")
+				in
+				    Typed
+

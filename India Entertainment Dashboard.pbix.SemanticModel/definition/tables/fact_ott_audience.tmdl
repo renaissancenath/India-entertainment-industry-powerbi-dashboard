@@ -1,0 +1,61 @@
+table fact_ott_audience
+	lineageTag: 986bc2f4-c945-465a-8366-50b2b6713650
+
+	column year
+		dataType: int64
+		lineageTag: d14a32e8-8e38-4953-8332-0e6dff1785b1
+		summarizeBy: none
+		sourceColumn: year
+
+	column ott_audience_mn
+		dataType: double
+		lineageTag: 020ff19b-6f48-4fed-8bca-bc87065b8f12
+		summarizeBy: none
+		sourceColumn: ott_audience_mn
+
+	column penetration_pct
+		dataType: double
+		lineageTag: 2b6957eb-a570-4edb-b891-10e883d2ada9
+		summarizeBy: none
+		sourceColumn: penetration_pct
+
+	column svod_share_pct
+		dataType: double
+		lineageTag: 7be9e9c8-cbfc-474b-b63c-3f408b88642b
+		summarizeBy: none
+		sourceColumn: svod_share_pct
+
+	column ctv_audience_mn
+		dataType: double
+		lineageTag: 357933db-d589-4360-b6eb-963b6bd093eb
+		summarizeBy: none
+		sourceColumn: ctv_audience_mn
+
+	column paid_subscriptions_mn
+		dataType: double
+		lineageTag: da0ff00a-8dc1-4059-888f-c9825c040142
+		summarizeBy: none
+		sourceColumn: paid_subscriptions_mn
+
+	column source
+		dataType: string
+		lineageTag: 6063f00c-eebf-4176-8aba-50e90b8025a5
+		summarizeBy: none
+		sourceColumn: source
+
+	column url
+		dataType: string
+		isHidden
+		lineageTag: 6d95cb19-71bb-4fc7-a312-a9fb628e12fe
+		summarizeBy: none
+		sourceColumn: url
+
+	partition fact_ott_audience = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("1VPLbtswEPyVhS5NgZCynrGTk9Ec2kNhoDVyCXxgJFpiQYkCl4rqfn35kIK4SZNzLiLF5Q5nZ2fv76N0lSbRJURZkdHUbdKCZnbtRynPv9FOd+w3fOe1YEDgW2/XTwi7/R7GXjxyjfwa9i2HRqvJtIBG6ZNDbI0Z8DqOlcvvXDqtVBeLHkXTGozdRcHRHtgQEmUMWQCJaTkJeMTj0dZ0MjpcgmfuCedpRte+hBVdfRTmmWe+TmgQP/fMoyzxlbzC3XHdjrXgfcXhBx+UNuBg4OKn+CP6BmpumJD4+TntaZroP9RrZlgsxYNm+hTbkj26BV+wAzQJoMS9QG4DMh3q4xP93D1T5FcvrBKVG3oV/Uf4LWiBHEQP27vdLbClnuPIJZ61JQh3A1/2d3DUqoMAZF8uQIfqK2V1Zg1/o0+GNRjXohGGyXP5C5dVrpJg+XxuQ7oObUjSTQgk+TpsnDnebETxju6LU5wrfMibZVGAhJqc3sU50dITLXO68USLZw634dIfz7/vcizh4tH2wd37qqQ8TUrVc5jrID/EAeKFjdolQc/3veV9aUfOzKj9FPixeHUaKq0QOZKyLEgnpBSqJyPaEBmYqAmOD1hpMRh7juTX2A0kKcnAdcV7M6sTHQ5/AQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"year" = _t, #"ott_audience_mn" = _t, #"penetration_pct" = _t, #"svod_share_pct" = _t, #"ctv_audience_mn" = _t, #"paid_subscriptions_mn" = _t, #"source" = _t, #"url" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"year", Int64.Type}, {"ott_audience_mn", type number}, {"penetration_pct", type number}, {"svod_share_pct", type number}, {"ctv_audience_mn", type number}, {"paid_subscriptions_mn", type number}, {"source", type text}, {"url", type text}}, "en-US")
+				in
+				    Typed
+

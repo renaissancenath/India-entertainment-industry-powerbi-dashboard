@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["_Measures","dim_company","dim_year","fact_financials","fact_platform_kpi","fact_friction","fact_ott_audience","fact_industry","trend_time","trend_state","trend_state_leader"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table dim_company
+ref table dim_year
+ref table fact_financials
+ref table fact_platform_kpi
+ref table fact_friction
+ref table fact_ott_audience
+ref table fact_industry
+ref table trend_time
+ref table trend_state
+ref table trend_state_leader
+ref table DateTableTemplate_f61267a8-3d32-499e-b56c-28d0b005ba3e
+ref table LocalDateTable_558ceadc-85fb-43ba-b669-47797be14e0d
+
+ref cultureInfo en-US
+

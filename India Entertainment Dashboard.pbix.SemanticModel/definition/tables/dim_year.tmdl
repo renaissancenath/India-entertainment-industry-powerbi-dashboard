@@ -1,0 +1,32 @@
+table dim_year
+	lineageTag: c4dd7f97-255d-4462-b6ba-f33be3b9626a
+
+	column fiscal_year
+		dataType: string
+		lineageTag: eb3c1dc5-8fc4-4e44-835b-bf150f7e3e4d
+		summarizeBy: none
+		sourceColumn: fiscal_year
+		sortByColumn: year_index
+
+	column year_index
+		dataType: int64
+		isHidden
+		lineageTag: 64356d10-7129-4d20-b6d5-32ae1a6718e6
+		summarizeBy: none
+		sourceColumn: year_index
+
+	column period
+		dataType: string
+		lineageTag: b271bd87-14bf-4087-b363-6d3a50472e89
+		summarizeBy: none
+		sourceColumn: period
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TcwxCoAwDIXhq4TMFZq01XZ0cfMAIh28gXj/QRswyRIe5OM/T9wOahgAaZz1foAjVZhgv2Q27AGG4jgAO9VUfb9fSSaZ4miKVEkmO0WmWJVkilNsKqmSzOxUMpVVSWZxKpsqqiRTnSqmZuz9BQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"fiscal_year" = _t, #"year_index" = _t, #"period" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"fiscal_year", type text}, {"year_index", Int64.Type}, {"period", type text}}, "en-US")
+				in
+				    Typed
+

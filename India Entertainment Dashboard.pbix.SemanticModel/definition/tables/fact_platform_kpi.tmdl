@@ -1,0 +1,67 @@
+table fact_platform_kpi
+	lineageTag: aecfbc65-1434-434c-943e-6f74cd3764da
+
+	column platform
+		dataType: string
+		lineageTag: 852351d7-c258-42c6-a271-0b0f663897d5
+		summarizeBy: none
+		sourceColumn: platform
+
+	column company
+		dataType: string
+		lineageTag: 11cd9757-0ca5-464a-8776-a4c89370aab8
+		summarizeBy: none
+		sourceColumn: company
+
+	column metric
+		dataType: string
+		lineageTag: bc75e4ea-bb7c-4607-afb4-3d6a0197bd3c
+		summarizeBy: none
+		sourceColumn: metric
+
+	column value
+		dataType: double
+		lineageTag: a50efe9b-5df9-4612-8dfa-53c030d10abe
+		summarizeBy: sum
+		sourceColumn: value
+
+	column unit
+		dataType: string
+		lineageTag: 3fb50141-26e6-46c2-9512-510f89bf0136
+		summarizeBy: none
+		sourceColumn: unit
+
+	column period
+		dataType: string
+		lineageTag: 22a33271-8758-4916-ae25-1d3c7e588a60
+		summarizeBy: none
+		sourceColumn: period
+
+	column source
+		dataType: string
+		lineageTag: 948494a2-18fc-4d33-8f35-48b40f7bfaa5
+		summarizeBy: none
+		sourceColumn: source
+
+	column url
+		dataType: string
+		isHidden
+		lineageTag: b5260b85-b3ba-40e7-bf26-c818b74674eb
+		summarizeBy: none
+		sourceColumn: url
+
+	column label
+		dataType: string
+		lineageTag: 583ba708-5141-4c87-815d-92f6056238a0
+		summarizeBy: none
+		sourceColumn: label
+
+	partition fact_platform_kpi = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("1ZFfT9swFMW/ylWfikT+tQlQJIRA67QiMU2s0gSIh4tzaTwcO7Jvmm2ffnbaQgtIbI+8HV+fxOd37u3t4GY6LQb7MLghgqlmsoxS16Q5DK9oSbqlICeHB3EaxOzrFQgb1Ofr0dOnqHWLCiw1xjKEG1hKBPolKtQLymsqJQZzxdy44yTpui7evY2FqZNSLiSjijR1LvlDVESiZRcp4xy5SFhv9EdLC2k0KumQvYgejPUzFFWU5QdHh2lcca36aJ7Oh+opYBhi7Q3u9uEd7On5bP7pLKgoy7I8zl9x5x+Bm+4ll9hj5/+JXeRHH3XbW9SbZV9I88WwY+xB/On7Wl4azZX6DShYLglaR9aFeZGOV/i1VMo/GeRZY2GUrjpY/2JFbsm1il3fwEx7NA3n1mAp0LHUC/hhrCq3y5C96X7L0wVL38hPaUJOzyeMLT27i/yo2km/ZoH6jfQw3OR8j/0byvKZOEvTHWIYChu2UO71PeE/sM9J+dD1HNXjNi2vxn7Nj7HUDyY5bU4mk/G4GL3AaZ4CwXDzoIe4+ws=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"platform" = _t, #"company" = _t, #"metric" = _t, #"value" = _t, #"unit" = _t, #"period" = _t, #"source" = _t, #"url" = _t, #"label" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"platform", type text}, {"company", type text}, {"metric", type text}, {"value", type number}, {"unit", type text}, {"period", type text}, {"source", type text}, {"url", type text}, {"label", type text}}, "en-US")
+				in
+				    Typed
+
