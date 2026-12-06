@@ -1,0 +1,227 @@
+// India Entertainment Industry Dashboard - DAX measures
+// All measures live in the _Measures table. Money is Rs crore.
+
+// ===== Core numbers =====
+// Revenue and profit default to the latest year (FY26) when no year is picked,
+// so the cards never add up all eight years by accident.
+
+Selected Year = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+
+Revenue (Rs cr) =
+    IF ( ISFILTERED ( dim_year[fiscal_year] ), SUM ( fact_financials[revenue_cr] ), CALCULATE ( SUM ( fact_financials[revenue_cr] ), dim_year[fiscal_year] = "FY26" ) )
+// format: #,##0
+
+Net Profit (Rs cr) =
+    IF ( ISFILTERED ( dim_year[fiscal_year] ), SUM ( fact_financials[net_profit_cr] ), CALCULATE ( SUM ( fact_financials[net_profit_cr] ), dim_year[fiscal_year] = "FY26" ) )
+// format: #,##0
+
+Net Margin % = DIVIDE ( [Net Profit (Rs cr)], [Revenue (Rs cr)] )
+// format: 0.0%
+
+// ===== Year-on-year (like-for-like) =====
+// fact_financials keeps last year's numbers on the same row. yoy_ok is Yes only when a
+// company has both years and neither is a part year, so the JioStar merger can't pass as growth.
+
+Revenue Comparable = CALCULATE ( [Revenue (Rs cr)], fact_financials[yoy_ok] = "Yes" )
+// format: #,##0
+
+Revenue PY Comparable =
+    VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+    RETURN CALCULATE ( SUM ( fact_financials[prev_revenue_cr] ), fact_financials[yoy_ok] = "Yes", dim_year[fiscal_year] = yr )
+// format: #,##0
+
+Revenue YoY % =
+    IF (
+        NOT ISBLANK ( [Revenue PY Comparable] ),
+        DIVIDE ( [Revenue Comparable] - [Revenue PY Comparable], [Revenue PY Comparable] )
+    )
+// format: +0.0%;-0.0%;0.0%
+
+Net Profit PY Comparable =
+    VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+    RETURN CALCULATE ( SUM ( fact_financials[prev_net_profit_cr] ), fact_financials[yoy_ok] = "Yes", dim_year[fiscal_year] = yr )
+// format: #,##0
+
+Net Profit Change (Rs cr) =
+    IF (
+        NOT ISBLANK ( [Net Profit PY Comparable] ),
+        CALCULATE ( [Net Profit (Rs cr)], fact_financials[yoy_ok] = "Yes" ) - [Net Profit PY Comparable]
+    )
+// format: #,##0
+
+Revenue YoY Label =
+    IF (
+        ISBLANK ( [Revenue YoY %] ),
+        "no previous year to compare",
+        FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" ) & " vs last year (like-for-like)"
+    )
+
+Net Profit Change Label =
+    IF (
+        ISBLANK ( [Net Profit Change (Rs cr)] ),
+        "no previous year to compare",
+        FORMAT ( [Net Profit Change (Rs cr)], "+Rs #,##0 cr;-Rs #,##0 cr" ) & " vs last year"
+    )
+
+// ===== Ranking and counts =====
+
+Share of Revenue % = DIVIDE ( [Revenue (Rs cr)], CALCULATE ( [Revenue (Rs cr)], ALLSELECTED ( dim_company ) ) )
+// format: 0.0%
+
+Companies Reporting =
+    COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Net Profit (Rs cr)] ) ) )
+// format: 0
+
+Profitable Companies = COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), [Net Profit (Rs cr)] > 0 ) )
+// format: 0
+
+Loss-making Companies = COUNTROWS ( FILTER ( VALUES ( dim_company[company] ), [Net Profit (Rs cr)] < 0 ) )
+// format: 0
+
+Top Revenue Company =
+    VAR topTbl = TOPN ( 1, FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Revenue (Rs cr)] ) ), [Revenue (Rs cr)], DESC )
+    RETURN MAXX ( topTbl, dim_company[company] )
+
+Biggest Loss Company =
+    VAR lowTbl = TOPN ( 1, FILTER ( VALUES ( dim_company[company] ), NOT ISBLANK ( [Net Profit (Rs cr)] ) ), [Net Profit (Rs cr)], ASC )
+    RETURN MAXX ( lowTbl, dim_company[company] )
+
+P&L Bar Colour = IF ( [Net Profit (Rs cr)] < 0, "#5F5F5F", "#F5F5F5" )
+
+// ===== Missing data as text =====
+// Blank cells read as zero to most people. These turn a gap into what it actually is:
+// 'Not yet reported', 'Not disclosed', 'Company not formed yet'.
+
+Revenue Status =
+    VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+    VAR st = CALCULATE ( SELECTEDVALUE ( fact_financials[revenue_status] ), dim_year[fiscal_year] = yr )
+    RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( st <> "Reported", st ) )
+
+Profit Status =
+    VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+    VAR st = CALCULATE ( SELECTEDVALUE ( fact_financials[profit_status] ), dim_year[fiscal_year] = yr )
+    RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( st <> "Reported", st ) )
+
+Revenue Display =
+    VAR v = [Revenue (Rs cr)]
+    RETURN IF ( ISBLANK ( v ), COALESCE ( [Revenue Status], "Not available" ), FORMAT ( v, "Rs #,##0" ) & " cr" )
+
+Net Profit Display =
+    VAR v = [Net Profit (Rs cr)]
+    RETURN IF ( ISBLANK ( v ), COALESCE ( [Profit Status], "Not available" ), FORMAT ( v, "Rs #,##0;-Rs #,##0" ) & " cr" )
+
+Net Margin Display =
+    VAR v = [Net Margin %]
+    RETURN IF ( ISBLANK ( v ), "Not available", FORMAT ( v, "0.0%" ) )
+
+Company Status = IF ( ISBLANK ( [Revenue (Rs cr)] ), COALESCE ( [Revenue Status], "Not available" ), "" )
+
+Data Note =
+    VAR yr = SELECTEDVALUE ( dim_year[fiscal_year], "FY26" )
+    VAR n = CALCULATE ( SELECTEDVALUE ( fact_financials[note] ), dim_year[fiscal_year] = yr )
+    RETURN IF ( HASONEVALUE ( dim_company[company] ) && n <> "", n )
+
+// ===== Header text =====
+
+Scope Label =
+    VAR selCo = IF ( HASONEVALUE ( dim_company[company] ), VALUES ( dim_company[company] ) )
+    VAR selSeg = IF ( HASONEVALUE ( dim_company[segment] ), VALUES ( dim_company[segment] ), "All companies" )
+    RETURN COALESCE ( selCo, selSeg ) & " | " & [Selected Year]
+
+Takeaway =
+    VAR topCo = [Top Revenue Company]
+    VAR lowCo = [Biggest Loss Company]
+    VAR topRev = CALCULATE ( [Revenue (Rs cr)], dim_company[company] = topCo )
+    VAR lowPat = CALCULATE ( [Net Profit (Rs cr)], dim_company[company] = lowCo )
+    RETURN
+        "In " & [Selected Year] & ", " & topCo & " had the highest revenue ("
+            & FORMAT ( topRev, "Rs #,##0" ) & " cr), "
+            & [Profitable Companies] & " of " & [Companies Reporting] & " companies made a profit"
+            & IF ( lowPat < 0,
+                   ", and " & lowCo & " posted the biggest loss (" & FORMAT ( lowPat, "Rs #,##0;-Rs #,##0" ) & " cr).",
+                   ", and none made a loss." )
+
+Basis Note =
+    IF (
+        HASONEVALUE ( dim_company[company] ),
+        "Basis: " & VALUES ( dim_company[basis] ),
+        "Total of the companies shown. Year-on-year changes compare only companies with both years (JioStar FY25 is a part year)."
+    )
+
+// ===== Trend =====
+
+Revenue Growth since FY19 % =
+    VAR firstYr = CALCULATE ( [Revenue (Rs cr)], REMOVEFILTERS ( dim_year ), dim_year[fiscal_year] = "FY19" )
+    VAR lastYr  = CALCULATE ( [Revenue (Rs cr)], REMOVEFILTERS ( dim_year ), dim_year[fiscal_year] = "FY26" )
+    RETURN IF ( HASONEVALUE ( dim_company[company] ), DIVIDE ( lastYr - firstYr, firstYr ) )
+// format: 0%
+
+// ===== Market (not filtered by company) =====
+
+OTT Audience (mn) = SUM ( fact_ott_audience[ott_audience_mn] )
+// format: #,##0.0
+
+OTT Audience 2026 (mn) = CALCULATE ( SUM ( fact_ott_audience[ott_audience_mn] ), fact_ott_audience[year] = 2026 )
+// format: #,##0.0" M"
+
+Paid Subscriptions 2025 (mn) =
+    CALCULATE ( SUM ( fact_ott_audience[paid_subscriptions_mn] ), fact_ott_audience[year] = 2025 )
+// format: #,##0.0" M"
+
+Paid Subs per 100 Viewers =
+    DIVIDE (
+        [Paid Subscriptions 2025 (mn)],
+        CALCULATE ( SUM ( fact_ott_audience[ott_audience_mn] ), fact_ott_audience[year] = 2025 )
+    ) * 100
+// format: 0.0
+
+M&E Industry 2025 (Rs trn) =
+    CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "M&E industry size", fact_industry[year] = 2025 ) / 1000
+// format: "Rs "0.00" trn"
+
+OTT Market 2025 (Rs bn) =
+    CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "OTT market size", fact_industry[year] = 2025 )
+// format: "Rs "#,##0" bn"
+
+Regional Share of OTT 2025 =
+    CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "Regional language share of OTT", fact_industry[year] = 2025 ) / 100
+// format: 0%
+
+Regional Share of OTT 2020 =
+    CALCULATE ( SUM ( fact_industry[value] ), fact_industry[metric] = "Regional language share of OTT", fact_industry[year] = 2020 ) / 100
+// format: 0%
+
+Survey Share % = SUM ( fact_friction[pct] )
+// format: 0%
+
+Platform KPI Value = SUM ( fact_platform_kpi[value] )
+// format: #,##0.0
+
+// ===== Google Trends =====
+// Map Value: with a company selected, its own 0-100 interest by state (or its share of
+// searches where Google didn't give a single-term map). With nothing selected, the
+// leading platform's share in that state.
+
+Search Interest = AVERAGE ( trend_time[interest] )
+// format: 0
+
+Map Value =
+    VAR picked = HASONEVALUE ( dim_company[company] )
+    VAR own = AVERAGE ( trend_state[interest] )
+    VAR share = AVERAGE ( trend_state[share_pct] )
+    RETURN IF ( picked, COALESCE ( own, share ), CALCULATE ( MAX ( trend_state[share_pct] ), trend_state[comparison] = "Comparison 1" ) )
+// format: 0
+
+Map Title =
+    VAR t = IF ( HASONEVALUE ( dim_company[company] ), CALCULATE ( SELECTEDVALUE ( trend_state[term] ) ) )
+    RETURN IF ( HASONEVALUE ( dim_company[company] ), IF ( ISBLANK ( t ), "Where India searches: no Google Trends data for " & SELECTEDVALUE ( dim_company[company] ), "Where India searches for " & t & " (Google Trends, 2019-2026)" ), "Leading streaming platform by state (Google Trends, 2019-2026)" )
+
+Leading Platform =
+    VAR st = SELECTEDVALUE ( trend_state[state] )
+    RETURN LOOKUPVALUE ( trend_state_leader[leading_platform], trend_state_leader[state], st )
+
+Leader Share % = DIVIDE ( AVERAGE ( trend_state_leader[leader_share_pct] ), 100 )
+// format: 0%
+
+Platform Share in State % = DIVIDE ( AVERAGE ( trend_state[share_pct] ), 100 )
+// format: 0%
