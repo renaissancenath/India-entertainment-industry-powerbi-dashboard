@@ -1,0 +1,89 @@
+company,fiscal_year,year_index,revenue_cr,net_profit_cr,revenue_status,profit_status,prev_revenue_cr,prev_net_profit_cr,yoy_ok,partial_year,note,source,url
+Amazon Prime Video India,FY19,1,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY20,2,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY21,3,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY22,4,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY23,5,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY24,6,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY25,7,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Amazon Prime Video India,FY26,8,,,Not disclosed,Not disclosed,,,No,No,Amazon does not publish India financials for Prime Video,,
+Balaji Telefilms,FY19,1,428.0,-98.0,Reported,Reported,,,No,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY20,2,574.0,-59.0,Reported,Reported,428.0,-98.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY21,3,294.0,-119.0,Reported,Reported,574.0,-59.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY22,4,337.0,-133.0,Reported,Reported,294.0,-119.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY23,5,593.0,-38.0,Reported,Reported,337.0,-133.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY24,6,625.0,19.0,Reported,Reported,593.0,-38.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY25,7,453.0,85.0,Reported,Reported,625.0,19.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+Balaji Telefilms,FY26,8,211.0,-50.0,Reported,Reported,453.0,85.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/BALAJITELE/consolidated/
+JioStar,FY19,1,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY20,2,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY21,3,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY22,4,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY23,5,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY24,6,,,Company not formed yet,Company not formed yet,,,No,No,JioStar was formed on 14 Nov 2024,,
+JioStar,FY25,7,9497.0,229.0,Part year,Part year,,,No,Yes,Part year: 14 Nov 2024 - 31 Mar 2025,Reliance Industries filings via NewsBytes,https://www.newsbytesapp.com/news/business/jiostar-posts-3-210cr-profit-in-fy26/story
+JioStar,FY26,8,31048.0,3210.0,Reported,Reported,,,No,No,First full year after the Viacom18-Star merger,Reliance Industries Q4 FY26 results via exchange4media,https://www.exchange4media.com/media-tv-news/jiostar-clocks-22-revenue-growth-in-q4-154143.html
+Nazara Technologies,FY19,1,170.0,7.0,Reported,Reported,,,No,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY20,2,247.0,-27.0,Reported,Reported,170.0,7.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY21,3,454.0,14.0,Reported,Reported,247.0,-27.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY22,4,622.0,51.0,Reported,Reported,454.0,14.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY23,5,1091.0,61.0,Reported,Reported,622.0,51.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY24,6,1138.0,75.0,Reported,Reported,1091.0,61.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY25,7,1624.0,51.0,Reported,Reported,1138.0,75.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Nazara Technologies,FY26,8,1829.0,82.0,Reported,Reported,1624.0,51.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/NAZARA/consolidated/
+Netflix India,FY19,1,466.7,5.1,Reported,Reported,,,No,No,,Business Today (RoC filing),https://www.businesstoday.in/technology/news/netflix-indias-fy20-revenue-doubles-on-cheaper-mobile-plans-local-content/story/420713.html
+Netflix India,FY20,2,923.7,8.9,Reported,Reported,466.7,5.1,Yes,No,,Business Today (RoC filing),https://www.businesstoday.in/technology/news/netflix-indias-fy20-revenue-doubles-on-cheaper-mobile-plans-local-content/story/420713.html
+Netflix India,FY21,3,1569.35,10.72,Reported,Reported,923.7,8.9,Yes,No,Reported as revenue; may include other income,"Business Today, Jun 2022",https://www.businesstoday.in/latest/corporate/story/why-netflixs-content-is-still-missing-the-mark-in-india-336337-2022-06-04
+Netflix India,FY22,4,1784.0,20.13,Reported,Reported,1569.35,10.72,Yes,No,,Inc42 (RoC filing),https://inc42.com/buzz/netflix-indias-net-profit-soars-75-to-inr-35-cr-in-fy23
+Netflix India,FY23,5,2214.0,35.0,Reported,Reported,1784.0,20.13,Yes,No,,Inc42 (RoC filing),https://inc42.com/buzz/netflix-indias-net-profit-soars-75-to-inr-35-cr-in-fy23
+Netflix India,FY24,6,2845.77,52.43,Reported,Reported,2214.0,35.0,Yes,No,,exchange4media (MCA filing),https://www.exchange4media.com/digital-news/netflix-india-profit-up-61-in-fy25-revenue-surges-over-32-148719.html
+Netflix India,FY25,7,3768.98,84.8,Reported,Reported,2845.77,52.43,Yes,No,,exchange4media (MCA filing),https://www.exchange4media.com/digital-news/netflix-india-profit-up-61-in-fy25-revenue-surges-over-32-148719.html
+Netflix India,FY26,8,,90.0,Not yet reported,Reported,,,No,No,"Revenue from operations not yet reported; total income Rs 4,477 cr",Indian Television (RoC filing),https://indiantelevision.com/iworld/netflix-india-profit-growth-slows-to-6-per-cent-as-costs-rise-17-per-cent-in-fy26/
+PVR INOX,FY19,1,3086.0,189.0,Reported,Reported,,,No,No,PVR Ltd before the INOX merger (Feb 2023),"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY20,2,3414.0,27.0,Reported,Reported,3086.0,189.0,Yes,No,PVR Ltd before the INOX merger (Feb 2023),"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY21,3,280.0,-748.0,Reported,Reported,3414.0,27.0,Yes,No,PVR Ltd before the INOX merger (Feb 2023),"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY22,4,1329.0,-489.0,Reported,Reported,280.0,-748.0,Yes,No,PVR Ltd before the INOX merger (Feb 2023),"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY23,5,3751.0,-336.0,Reported,Reported,1329.0,-489.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY24,6,6107.0,-33.0,Reported,Reported,3751.0,-336.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY25,7,5700.0,-281.0,Reported,Reported,6107.0,-33.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+PVR INOX,FY26,8,6646.0,333.0,Reported,Reported,5700.0,-281.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/PVRINOX/consolidated/
+Saregama India,FY19,1,545.0,54.0,Reported,Reported,,,No,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY20,2,521.0,44.0,Reported,Reported,545.0,54.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY21,3,442.0,113.0,Reported,Reported,521.0,44.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY22,4,576.0,153.0,Reported,Reported,442.0,113.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY23,5,737.0,185.0,Reported,Reported,576.0,153.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY24,6,803.0,198.0,Reported,Reported,737.0,185.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY25,7,1171.0,204.0,Reported,Reported,803.0,198.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Saregama India,FY26,8,985.0,206.0,Reported,Reported,1171.0,204.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SAREGAMA/consolidated/
+Sony Pictures Networks India,FY19,1,6223.7,346.4,Reported,Reported,,,No,No,,exchange4media (RoC filing via Tofler),https://www.exchange4media.com/media-tv-news/sony-pictures-network-india-reports-total-revenue-of-rs-6309-crore-100748.html
+Sony Pictures Networks India,FY20,2,5781.3,975.97,Reported,Reported,6223.7,346.4,Yes,No,,SCAT magazine Oct 2021 / Pitchonnet (RoC filing),https://scatmag.com/uploads/Oct2021_Business_News.pdf
+Sony Pictures Networks India,FY21,3,5526.7,563.57,Reported,Reported,5781.3,975.97,Yes,No,,SCAT magazine Oct 2021 (RoC filing),https://scatmag.com/uploads/Oct2021_Business_News.pdf
+Sony Pictures Networks India,FY22,4,6649.0,903.4,Reported,Reported,5526.7,563.57,Yes,No,,Tofler (standalone sales),https://www.tofler.in/sony-pictures-networks-india-private-limited/company/U92100MH1995PTC111487
+Sony Pictures Networks India,FY23,5,6600.8,1002.3,Reported,Reported,6649.0,903.4,Yes,No,,Tofler (standalone sales),https://www.tofler.in/sony-pictures-networks-india-private-limited/company/U92100MH1995PTC111487
+Sony Pictures Networks India,FY24,6,6435.0,843.0,Reported,Reported,6600.8,1002.3,Yes,No,,Storyboard18 (FY25 filing comparatives),https://www.storyboard18.com/television/advertising-budgets-under-pressure-strategy-gaining-traction-sony-pictures-networks-india-82685.htm
+Sony Pictures Networks India,FY25,7,6151.0,456.0,Reported,Reported,6435.0,843.0,Yes,No,,Storyboard18 / exchange4media (RoC filing),https://www.exchange4media.com/media-tv-news/sony-pictures-networks-india-net-profit-nearly-halves-to-456-crore-148481.html
+Sony Pictures Networks India,FY26,8,6735.0,536.2,Reported,Reported,6151.0,456.0,Yes,No,,Tofler (standalone sales),https://www.tofler.in/sony-pictures-networks-india-private-limited/company/U92100MH1995PTC111487
+Sun TV Network,FY19,1,3783.0,1434.0,Reported,Reported,,,No,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY20,2,3520.0,1385.0,Reported,Reported,3783.0,1434.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY21,3,3177.0,1525.0,Reported,Reported,3520.0,1385.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY22,4,3585.0,1642.0,Reported,Reported,3177.0,1525.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY23,5,3772.0,1707.0,Reported,Reported,3585.0,1642.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY24,6,4282.0,1926.0,Reported,Reported,3772.0,1707.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY25,7,4020.0,1703.0,Reported,Reported,4282.0,1926.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Sun TV Network,FY26,8,4335.0,1441.0,Reported,Reported,4020.0,1703.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/SUNTV/consolidated/
+Tips Music,FY19,1,203.0,3.0,Reported,Reported,,,No,No,Tips Industries before the film business was demerged,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY20,2,91.0,11.0,Reported,Reported,203.0,3.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY21,3,91.0,43.0,Reported,Reported,91.0,11.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY22,4,136.0,65.0,Reported,Reported,91.0,43.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY23,5,187.0,77.0,Reported,Reported,136.0,65.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY24,6,242.0,127.0,Reported,Reported,187.0,77.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY25,7,311.0,167.0,Reported,Reported,242.0,127.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Tips Music,FY26,8,376.0,217.0,Reported,Reported,311.0,167.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), standalone",https://www.screener.in/company/TIPSMUSIC/
+Zee Entertainment,FY19,1,7934.0,1567.0,Reported,Reported,,,No,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY20,2,8130.0,525.0,Reported,Reported,7934.0,1567.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY21,3,7730.0,793.0,Reported,Reported,8130.0,525.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY22,4,8186.0,956.0,Reported,Reported,7730.0,793.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY23,5,8088.0,48.0,Reported,Reported,8186.0,956.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY24,6,8637.0,141.0,Reported,Reported,8088.0,48.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY25,7,8294.0,680.0,Reported,Reported,8637.0,141.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
+Zee Entertainment,FY26,8,8099.0,271.0,Reported,Reported,8294.0,680.0,Yes,No,,"Screener.in annual P&L (Sales = revenue from operations; Net Profit), consolidated",https://www.screener.in/company/ZEEL/consolidated/
