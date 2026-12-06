@@ -13,7 +13,7 @@ One interactive page on India's entertainment business: **who earns, who loses m
 > **[▶ Open the live dashboard](YOUR_LINK_HERE)**
 -->
 
-![Dashboard](assets/dashboard.png)
+![Dashboard](assets/Dashboard.png)
 
 ---
 
