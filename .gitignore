@@ -1,0 +1,14 @@
+# Power BI local files (cache + per-user settings)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
