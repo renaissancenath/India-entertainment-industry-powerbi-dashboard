@@ -161,7 +161,6 @@ Power BI Desktop · DAX · Power Query · TMDL / Power BI Project · Python (pan
 
 ---
 
-**Renaissance Nath** · B.Tech, Artificial Intelligence & Data Science · RAIT, D. Y. Patil University
-[GitHub](https://github.com/renaissancenath) · [LinkedIn](https://www.linkedin.com/in/renaissancenath)
+**Renaissance Nath** · [GitHub](https://github.com/renaissancenath) · [LinkedIn](https://www.linkedin.com/in/renaissancenath)
 
 If this helped you or gave you ideas for your own dashboard, a ⭐ is appreciated.
